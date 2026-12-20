@@ -1,0 +1,21 @@
+{
+  "name": "agent-city",
+  "description": "A 3D model of Baku that shows your AI coding agents (Claude Code, Codex) at work",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test",
+    "covers": "node tools/make-covers.mjs",
+    "reels": "node tools/render-reels.mjs",
+    "depts": "node tools/render-depts.mjs",
+    "city": "f() { python3 tools/fetch_city.py $1 && python3 tools/build_city.py $1; }; f"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "three": "^0.187.0"
+  }
+}

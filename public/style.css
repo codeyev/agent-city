@@ -1,0 +1,60 @@
+:root { --font: "Onest Variable", system-ui, sans-serif; --title: "Unbounded Variable", sans-serif; --on: var(--paper); --ink: #0a1230; --ink-2: #141d45; --line: #2a3668; --paper: #f4e8cf; --mute: #a9b3da; --amber: #ffb648; --ok: #7dffb0; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #050816; color: var(--paper); font: 500 15px/1.4 var(--font); }
+#scene { position: fixed; inset: 0; margin: auto; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity .9s; }
+.ready #scene { opacity: 1; }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; font: 600 22px var(--title); text-align: center; padding: 24px; }
+.ready #loading { display: none; }
+#loading.bad { color: #ffb3a1; font-size: 16px; }
+#side, #bar, #credit, #logo, #note { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.ready #side, .ready #bar, .ready #credit, .ready #logo, .ready #note { opacity: 1; pointer-events: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+#side { position: fixed; inset-inline-start: 20px; top: 20px; width: 224px; max-height: calc(100dvh - 108px); display: flex; flex-direction: column; background: var(--ink); border-radius: 14px; padding: 8px 8px 10px; }
+#title { font: 600 17px/1.3 var(--title); padding: 8px 10px 0; text-wrap: balance; }
+[data-mode=city] #title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+#sum { color: var(--mute); padding: 10px 10px 8px; font-variant-numeric: tabular-nums; } #sum b { color: var(--ok); font-weight: 500; }
+[data-mode=office] #sum { padding-top: 2px; }
+#back { align-self: stretch; padding: 8px 12px; border-radius: 9px; background: var(--ink-2); text-align: start; }
+#back:hover { background: var(--line); }
+#offline { margin: 0 4px 8px; padding: 9px 11px; border-radius: 8px; background: #4a1c1c; color: #ffd8cf; font-size: 13px; }
+#list { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border-radius: 8px; text-align: start; }
+button.row:hover, .row.hot { background: var(--ink-2); }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #47517f; }
+.dot[data-s=working] { background: var(--ok); } .dot[data-s=break] { background: var(--amber); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { color: var(--mute); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+button.row .meta { color: var(--ok); font-size: 14px; }
+
+#bar { position: fixed; z-index: 2; left: 50%; bottom: 20px; translate: -50% 0; display: flex; gap: 6px; background: var(--ink); border-radius: 14px; padding: 6px; }
+.seg { display: flex; background: var(--ink-2); border-radius: 9px; padding: 3px; }
+.seg button, #towers, #more, #reel { padding: 7px 14px; border-radius: 7px; white-space: nowrap; }
+.seg button { flex: 1; color: var(--mute); } .seg button:hover { color: var(--paper); }
+.seg button[aria-pressed=true] { background: var(--on); color: var(--ink); }
+#towers, #more, #reel { background: var(--ink-2); border-radius: 9px; } #towers:hover, #more:hover, #more[aria-expanded=true], #reel:hover { background: var(--line); }
+#towers[aria-pressed=true] { background: var(--on); color: var(--ink); }
+#cities a { flex: 1; padding: 6px 4px; border-radius: 7px; color: var(--mute); text-align: center; text-decoration: none; white-space: nowrap; } #cities a:hover { color: var(--paper); } #cities a[aria-current] { background: var(--paper); color: var(--ink); }
+[data-mode=office] #cities, [data-mode=office] #towers { display: none; }
+#menu { position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); width: 264px; display: grid; gap: 6px; padding: 8px; background: var(--ink); border-radius: 14px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 8px; text-align: start; } .switch:hover { background: var(--ink-2); }
+.switch::after { content: ""; flex: none; width: 30px; height: 18px; border-radius: 9px; background: radial-gradient(circle at 9px 50%, var(--mute) 5.5px, transparent 6px) var(--line); }
+.switch[aria-checked=true]::after { background: radial-gradient(circle at 21px 50%, var(--ink) 5.5px, transparent 6px) var(--amber); }
+#credit { position: fixed; right: 16px; top: 14px; font-size: 12px; color: var(--paper); text-shadow: 0 1px 3px #0009; } #credit a { color: inherit; }
+
+#logo { position: fixed; inset-inline-end: 22px; top: 20px; height: 54px; filter: drop-shadow(0 1px 8px #0006); } #note { position: fixed; inset-inline-end: 24px; bottom: 18px; font-size: 12px; color: var(--paper); text-shadow: 0 1px 4px #000c; }
+
+.reel #side, .reel #bar, .reel #credit, .reel #logo, .reel #note { display: none; } .reel, .reel html { background: #000; cursor: none; }
+@media (min-width: 761px) { [data-mode=office] #side { width: 264px; } }
+@media (max-width: 760px) {
+  #side { left: 12px; right: 12px; top: 12px; width: auto; max-height: none; }
+  #list { display: flex; gap: 4px; scrollbar-width: none; } .row { width: auto; flex: none; background: var(--ink-2); padding: 7px 11px; } .name { max-width: 150px; }
+  #logo { top: auto; bottom: 74px; height: 34px; inset-inline-end: 14px; } #note { bottom: 74px; inset-inline: 14px auto; }
+  #bar { bottom: 12px; } #credit { top: auto; bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#tip { position: fixed; left: 0; top: 0; z-index: 6; max-width: 280px; padding: 10px 13px; border-radius: 10px; background: #070c26; color: #fff; pointer-events: none; visibility: hidden; font-size: 14px; line-height: 1.35; box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+#tip b { display: block; font-weight: 600; font-size: 15px; } #tip span { display: block; color: #b9c4ec; } #tip .on { color: #7dffb0; }
+.reel #tip { display: none; }

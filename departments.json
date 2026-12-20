@@ -1,0 +1,19 @@
+{
+  "_about": "Departments and which project goes where. 'match' lists project folder names in lower case: for the folder ~/projects/My-Shop write \"my-shop\". A project that is not listed goes to the 'lab' department. 'names' sets the name shown instead of the folder name, e.g. {\"my-shop\": \"My Shop\"}. 'place' is the department's building in Baku (list: public/js/cities.js). 'tower' is the Flame Tower (0, 1, 2) that holds the department. 'covers' says where to take a site picture from: {\"my-shop\": \"~/projects/my-shop/dist\"}.",
+  "departments": [
+    {"id": "websites", "name": "Websites", "place": "demirchi", "tower": 0, "color": "#ffb02e", "match": []},
+    {"id": "stores", "name": "Online stores", "place": "portbaku", "tower": 0, "color": "#38c6ff", "match": []},
+    {"id": "apps", "name": "Mobile apps", "place": "caspian", "tower": 0, "color": "#ff5a3c", "match": []},
+    {"id": "crm", "name": "CRM and ERP", "place": "heydar", "tower": 0, "color": "#4be08a", "match": []},
+    {"id": "bots", "name": "Bots", "place": "denizmall", "tower": 1, "color": "#ff3d9a", "match": []},
+    {"id": "agents", "name": "AI agents", "place": "government", "tower": 1, "color": "#8b6bff", "match": []},
+    {"id": "data", "name": "Data and analytics", "place": "bank", "tower": 1, "color": "#27e0c8", "match": []},
+    {"id": "design", "name": "Design", "place": "crescent", "tower": 1, "color": "#ffd84a", "match": []},
+    {"id": "marketing", "name": "Marketing and SEO", "place": "maiden", "tower": 2, "color": "#ff7a2e", "match": []},
+    {"id": "tools", "name": "Internal tools", "place": "tvtower", "tower": 2, "color": "#3d8bff", "match": []},
+    {"id": "video", "name": "Video", "place": "crystal", "tower": 2, "color": "#ff4fd8", "screen": "timeline", "match": []},
+    {"id": "lab", "name": "Lab", "place": "academy", "tower": 2, "color": "#a6ff5a", "match": []}
+  ],
+  "names": {},
+  "covers": {}
+}

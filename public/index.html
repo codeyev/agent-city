@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent City</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/vendor/onest/index.css">
+<link rel="stylesheet" href="/vendor/unbounded/index.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body data-mode="city">
+<canvas id="scene"></canvas>
+<p id="loading" role="status"></p>
+<aside id="side">
+  <button id="back" type="button" data-t="back" hidden></button>
+  <div class="seg" id="cities" role="group" data-a="cities"></div>
+  <h1 id="title"></h1>
+  <p id="sum"></p>
+  <p id="offline" data-t="offline" hidden></p>
+  <div id="list"></div>
+</aside>
+<div id="bar">
+  <button id="towers" type="button" aria-pressed="false"></button>
+  <div class="seg" id="time" role="group" data-a="time"><button type="button" data-v="day" data-t="day"></button><button type="button" data-v="night" data-t="night"></button></div>
+  <button id="more" type="button" aria-expanded="false" aria-controls="menu" data-t="more"></button>
+  <div id="menu" hidden>
+    <div class="seg" id="data" role="group" data-a="data"><button type="button" data-v="real" data-t="real"></button><button type="button" data-v="demo" data-t="demo"></button></div>
+    <button class="switch" id="auto" type="button" role="switch" aria-checked="false"></button>
+    <button class="switch" id="hide" type="button" role="switch" aria-checked="false" data-t="hide"></button>
+    <button id="reel" type="button" data-t="reel"></button>
+  </div>
+</div>
+<p id="note" hidden></p>
+<img id="logo" alt="" hidden>
+<p id="credit"><span data-t="map"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+<script type="module">
+  import { CITY, T } from './js/config.js';
+  import { CITIES, ORDER } from './js/cities.js';
+  const $ = (s) => document.querySelector(s);
+  document.documentElement.lang = CITY.lang; if (CITY.lang === 'ar') document.documentElement.dir = 'rtl'; if (CITY.brand) document.documentElement.dataset.brand = CITY.brand; document.title = CITY.title; $('#loading').textContent = CITY.loading; $('#scene').setAttribute('aria-label', CITY.aria);
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = T.ui[e.dataset.t];
+  for (const e of document.querySelectorAll('[data-a]')) e.setAttribute('aria-label', T.ui[e.dataset.a]);
+  $('#towers').textContent = CITY.centerView; $('#auto').textContent = CITY.autoTitle;
+  // a made-up city (CITY.solo): no city switch, no data switch and no OpenStreetMap credit
+  if (CITY.solo) { for (const s of ['#cities', '#data', '#credit']) $(s).hidden = true; $('#note').hidden = $('#logo').hidden = false; $('#note').textContent = CITY.note; $('#logo').src = `brand/${CITY.brand}.svg`; $('#logo').alt = CITY.brand; document.querySelector('link[rel=icon]').href = `brand/${CITY.brand}-icon.svg`; }
+  // switching cities reloads the page: each city has its own map and language. With one city the switch is hidden
+  $('#cities').append(...ORDER.map((id) => { const a = document.createElement('a'), q = new URLSearchParams(location.search); q.set('city', id); q.delete('dept'); a.href = '?' + q; a.textContent = CITIES[id].short; a.lang = CITIES[id].lang; if (id === CITY.id) a.setAttribute('aria-current', 'page'); return a; })); if (ORDER.length < 2) $('#cities').hidden = true;
+  import('./js/main.js').catch((e) => { console.error(e); const l = $('#loading'); l.textContent = /WebGL/i.test(e.message) ? T.ui.noGl : T.ui.fail + e.message; l.classList.add('bad'); });
+</script>
+<div id="tip" role="status"></div>
+</body>
+</html>
